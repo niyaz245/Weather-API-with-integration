@@ -1,0 +1,66 @@
+import random
+
+# Список только классических вариантов
+CHOICES = ["камень", "ножницы", "бумага"]
+
+def get_winner(user, computer):
+    """Определяет победителя по классическим правилам."""
+    if user == computer:
+        return "ничья"
+    
+    # Правила: ключ побеждает значение
+    rules = {
+        "камень": "ножницы",
+        "ножницы": "бумага",
+        "бумага": "камень"
+    }
+    
+    if rules[user] == computer:
+        return "пользователь"
+    else:
+        return "компьютер"
+
+def play_game():
+    user_score = 0
+    computer_score = 0
+    draws = 0
+
+    print("--- Игра: Камень, Ножницы, Бумага ---")
+    print("Чтобы закончить игру, напишите: выход")
+
+    while True:
+        # Показываем текущий счет в начале каждого раунда
+        print(f"\nСчёт — Вы: {user_score} | Компьютер: {computer_score} | Ничьи: {draws}")
+        
+        # 1. Ввод пользователя
+        user_input = input("Ваш ход (камень/ножницы/бумага): ").lower().strip()
+
+        if user_input == "выход":
+            print("\n--- Игра окончена! ---")
+            print(f"Итоговый счёт: {user_score}:{computer_score}")
+            break
+
+        if user_input not in CHOICES:
+            print("❌ Ошибка: введите 'камень', 'ножницы' или 'бумага'.")
+            continue
+
+        # 2. Ход компьютера
+        computer_choice = random.choice(CHOICES)
+        print(f"Компьютер выбрал: {computer_choice}")
+
+        # 3. Определение результата
+        result = get_winner(user_input, computer_choice)
+
+        if result == "ничья":
+            print("🤝 Ничья!")
+            draws += 1
+        elif result == "пользователь":
+            print(f"🎉 Вы выиграли раунд!")
+            user_score += 1
+        else:
+            print(f"💻 Компьютер выиграл раунд!")
+            computer_score += 1
+
+# Запуск игры
+if __name__ == "__main__":
+    play_game()
