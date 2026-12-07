@@ -95,3 +95,6 @@
 **WEATHER° — погода, которая помогает планировать.**
 
 Ссылки на презентацию, макет и референс: 
+https://www.figma.com/community/file/1175755450846438274/portfolio-website-design?q_id=1a1849f7-c34e-4e6c-8446-df50a628e326
+https://www.figma.com/design/evCP8zpQV7rYxnk1cwKBwy/Untitled?node-id=0-1&t=Hwubwje287HjCVkH-1
+https://drive.google.com/file/d/12lgrCpn_IfU5sIPuONq6XuAp1vMsIq0_/view?usp=drive_link
