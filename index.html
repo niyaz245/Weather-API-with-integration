@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#20272f" />
-  <title>Погода на неделю</title>
+  <title>Погода</title>
+  <link rel="icon" type="image/png" href="weatherico.png" />
+  <link rel="apple-touch-icon" href="weatherico.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,8 +14,7 @@
     <header class="site-header">
       <a class="brand" href="#" aria-label="Погода — на главную">WEATHER<span>°</span></a>
       <div class="header-actions">
-        <span class="header-note">ПРОГНОЗ ПОГОДЫ В БЛИЖАЙШИЕ ДНИ</span>
-        <button id="themeToggle" class="header-button" type="button" aria-label="Сменить цвет фона">Фон: графит</button>
+        <button id="themeToggle" class="header-button theme-button" type="button" aria-label="Переключить тему">🌙 Тёмная</button>
         <button id="favoritesToggle" class="header-button" type="button" aria-expanded="false" aria-controls="favoritesPanel">Избранные</button>
       </div>
     </header>
@@ -34,7 +35,6 @@
         />
         <button id="searchBtn" type="submit">Найти <span aria-hidden="true">→</span></button>
       </form>
-      <p class="search-hint">Укажите город; страна появится в результатах.</p>
     </section>
 
     <section id="favoritesPanel" class="favorites-panel hidden" aria-labelledby="favoritesTitle">
@@ -46,29 +46,6 @@
       </div>
       <p id="favoritesEmpty" class="favorites-empty">Добавьте город в избранное, чтобы быстро вернуться к его прогнозу.</p>
       <div id="favoritesList" class="favorites-list"></div>
-    </section>
-
-    <section class="world-clock" aria-labelledby="worldClockTitle">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">ВРЕМЯ В РАЗНЫХ ЧАСТЯХ СВЕТА</p>
-          <h2 id="worldClockTitle">Мировые часы</h2>
-        </div>
-      </div>
-      <form id="worldClockForm" class="world-clock-form">
-        <label class="sr-only" for="worldClockCityInput">Город для мировых часов</label>
-        <input
-          id="worldClockCityInput"
-          type="search"
-          placeholder="Добавить город, например Токио"
-          autocomplete="off"
-          required
-        />
-        <button id="worldClockAddButton" type="submit">Добавить город</button>
-      </form>
-      <p id="worldClockError" class="clock-error hidden" role="alert"></p>
-      <p id="worldClockEmpty" class="world-clock-empty">Добавьте города, чтобы видеть местное время одновременно.</p>
-      <div id="worldClockList" class="world-clock-list"></div>
     </section>
 
     <div id="loader" class="loader hidden" role="status">Загружаем прогноз<span>…</span></div>
@@ -90,21 +67,15 @@
           <span class="degree-mark" aria-hidden="true">°</span>
         </div>
         <div class="weather-details">
-          <div class="detail"><span>Ветер</span><strong><span id="wind"></span> м/с</strong></div>
+          <div class="detail"><span id="windStrength">Скорость ветра</span><strong><span id="wind"></span> м/с</strong></div>
+          <div class="detail"><span>Направление</span><strong id="windDirection">—</strong></div>
+          <div class="detail"><span>Порывы ветра</span><strong><span id="windGust"></span> м/с</strong></div>
           <div class="detail"><span>Влажность</span><strong><span id="humidity"></span>%</strong></div>
+          <div class="detail"><span>Часовой пояс</span><strong id="timezone">—</strong></div>
           <div class="detail"><span>Часовой пояс</span><strong id="timezone"></strong></div>
         </div>
         <p class="updated">Обновлено: <span id="updated"></span></p>
       </section>
-
-      <figure id="placePhoto" class="place-photo hidden">
-        <div id="photoPlaceholder" class="photo-placeholder">Ищем фото города…</div>
-        <img id="placePhotoImage" alt="" />
-        <figcaption class="photo-caption">
-          <span id="photoDescription"></span>
-          <a id="photoCredit" target="_blank" rel="noreferrer">Источник фото</a>
-        </figcaption>
-      </figure>
 
       <section class="forecast-section" aria-labelledby="forecastTitle">
         <div class="section-heading">
