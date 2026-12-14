@@ -141,4 +141,4 @@ python -m http.server 8000
 ## Links
 [Reference](https://www.figma.com/community/file/1175755450846438274/portfolio-website-design?q_id=1a1849f7-c34e-4e6c-8446-df50a628e326)
 [Maket](https://www.figma.com/design/evCP8zpQV7rYxnk1cwKBwy/Untitled?node-id=0-1&t=Hwubwje287HjCVkH-1)
-[Presentation](https://docs.google.com/presentation/d/1yPqbPTsQj3ASeiOyjupxx-YUtJYNBgCq/edit?usp=sharing&ouid=113742001133448141583&rtpof=true&sd=true)
+[Presentation](https://docs.google.com/presentation/d/1vYCklhDtE1P4NOcnufw8HhK30VLwFEzL/edit?usp=sharing&ouid=113742001133448141583&rtpof=true&sd=true)
